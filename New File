@@ -1,0 +1,135 @@
+import java.util.Locale; //Import library Locale untuk format mata uang Indonesia
+//Superclass dengan nama pegawai
+abstract class Pegawai {
+    private String Nama;
+    private String IdPegawai;
+    private String Posisi;
+
+    //Constructor untuk menginisialisasi atribut Pegawai
+    public Pegawai(String Nama, String IdPegawai, String Posisi) {
+        this.Nama = Nama;
+        this.IdPegawai = IdPegawai;
+        this.Posisi = Posisi;
+    }
+
+    //Getter dan setter untuk atribut Nama, IdPegawai, dan Posisi
+    public String getNama() {
+        return Nama;
+    }
+
+    public void setNama(String Nama) {
+        this.Nama = Nama;
+    }
+
+    public String getIdPegawai() {
+        return IdPegawai;
+    }
+
+    public void setIdPegawai(String IdPegawai) {
+        this.IdPegawai = IdPegawai;
+    }
+
+    public String getPosisi() {
+        return Posisi;
+    }
+
+    public void setPosisi(String Posisi) {
+        this.Posisi = Posisi;
+    }
+
+    //Metode abstrak untuk menghitung gaji pegawai
+    public abstract double hitungGaji();
+
+    //Metode untuk menampilkan informasi pegawai
+    public void tampilkanInfo() {
+        System.out.println("Nama: " + Nama);
+        System.out.println("ID Pegawai: " + IdPegawai);
+        System.out.println("Posisi: " + Posisi);
+    }
+}
+
+//Subclass PegawaiTetap yang mengextends superclass Pegawai
+class PegawaiTetap extends Pegawai {
+    private double GajiBulanan;
+
+    //Constructor untuk menginisialisasi atribut PegawaiTetap
+    public PegawaiTetap(String Nama, String IdPegawai, String Posisi, double GajiBulanan) {
+        super(Nama, IdPegawai, Posisi);
+        this.GajiBulanan = GajiBulanan;
+    }
+
+    //Getter dan setter untuk atribut GajiBulanan
+    public double getGajiBulanan() {
+        return GajiBulanan;
+    }
+
+    public void setGajiBulanan(double GajiBulanan) {
+        this.GajiBulanan = GajiBulanan;
+    }
+
+    //Implementasi metode hitungGaji() untuk menghitung gaji pegawai tetap
+    @Override
+    public double hitungGaji() {
+        return GajiBulanan;
+    }
+}
+
+//Subaclass PegawaiHarian yang mengextends superclass Pegawai
+class PegawaiHarian extends Pegawai {
+    private double upahPerJam;
+    private int jamKerja;
+
+    //Constructor untuk menginisialisasi atribut PegawaiHarian
+    public PegawaiHarian(String Nama, String IdPegawai, String Posisi, double UpahPerJam, int JumlahJamKerja) {
+        super(Nama, IdPegawai, Posisi);
+        this.upahPerJam = UpahPerJam;
+        this.jamKerja = JumlahJamKerja;
+    }
+
+    //Getter dan setter untuk atribut upahPerJam dan jamKerja
+    public double getUpahPerJam() {
+        return upahPerJam;
+    }
+    public void setUpahPerJam(double UpahPerJam) {
+        this.upahPerJam = UpahPerJam;
+    }
+    public int getJumlahJamKerja() {
+        return jamKerja;
+    }
+    public void setJumlahJamKerja(int JumlahJamKerja) {
+        this.jamKerja = JumlahJamKerja;
+    }
+    //Implementasi metode hitungGaji() untuk menghitung gaji pegawai harian
+    @Override
+    public double hitungGaji() {
+        return upahPerJam * jamKerja;
+    }
+}
+
+//Class utama untuk menjalankan program
+public class SistemManajemenToko {
+    public static void main(String[] args) {
+        //Membuat objek PegawaiTetap
+        Pegawai Pegawai1 = new PegawaiTetap("Satria", "PT001", "Manager", 5000000);
+        //Membuat objek PegawaiHarian
+        Pegawai Pegawai2 = new PegawaiHarian("Vita", "PH001", "Kasir", 20000, 8);
+
+
+        //Polymorphism: Menyimpan objek PegawaiTetap dan PegawaiHarian dalam array bertipe Pegawai
+        Pegawai [] DaftarPegawai = {Pegawai1, Pegawai2};
+
+        //Menampilkan daftar pegawai Toko
+        System.out.println("Daftar Pegawai Toko:");
+
+        //Menggunakan loop untuk menampilkan informasi setiap pegawai
+        for (Pegawai p : DaftarPegawai) {
+            System.out.println("================================");
+            p.tampilkanInfo();
+    
+        //Menghitung dan menampilkan gaji pegawai
+            double gaji = p.hitungGaji();
+            System.out.printf(Locale.forLanguageTag("id-ID"), "Gaji: Rp %,.2f%n", gaji);
+            System.out.println("================================");
+        }  
+    }
+}
